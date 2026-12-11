@@ -112,7 +112,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:14px var(--f
 <div class="pd-wrap">
   <header id="topo">
     <h1 class="pd-title">Pedidos nos últimos dias do mês</h1>
-    <p class="pd-lede">De <span data-draw="periodo" class="dash-skeleton">—</span>, <b data-draw="lede-pct" data-source="kpis" data-field="pct_janela" data-row="0" class="dash-skeleton">—</b> do valor de pedidos de <span data-draw="lede-sel" class="dash-skeleton">—</span> entrou nos <span data-draw="janela">—</span> do mês. <span data-draw="lede-lider-wrap">O grupo <b data-draw="lede-seg" data-source="kpis" data-field="grupo_lider" data-row="0" class="dash-skeleton">—</b> responde por <b data-draw="lede-seg-pct" data-source="kpis" data-field="part_lider" data-row="0" class="dash-skeleton">—</b> desse volume de fim de mês.</span></p>
+    <p class="pd-lede">De <span data-draw="periodo" class="dash-skeleton">—</span>, <b data-draw="lede-pct" data-source="kpis" data-field="pct_janela" data-row="0" class="dash-skeleton">—</b> do valor total de pedidos da Dellamed entrou nos <span data-draw="janela">—</span> do mês vindo de <span data-draw="lede-sel" class="dash-skeleton">—</span>. <span data-draw="lede-lider-wrap">O grupo <b data-draw="lede-seg" data-source="kpis" data-field="grupo_lider" data-row="0" class="dash-skeleton">—</b> responde por <b data-draw="lede-seg-pct" data-source="kpis" data-field="part_lider" data-row="0" class="dash-skeleton">—</b> do volume de fim de mês da Dellamed.</span></p>
     <p class="pd-sub">Fonte: Qlik, app Vendas Dellamed SAP, medida "Valor Total de Pedidos (- Canc)" por data de emissão do pedido. Indicadores e tabela usam só meses fechados; o mês corrente aparece no gráfico como parcial. O segmento Rede Varejista On-1P foi removido de todos os números.</p>
   </header>
   <div class="pd-toolbar" id="filtros">
@@ -144,9 +144,9 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:14px var(--f
   </div>
   <section class="pd-kpis" id="indicadores">
     <div class="pd-card" id="kpi-periodo" data-embeddable>
-      <div class="pd-k-label">% dos pedidos nos <span data-draw="janela">—</span>, período escolhido</div>
+      <div class="pd-k-label">% do total de pedidos da Dellamed nos <span data-draw="janela">—</span>, segmentos escolhidos</div>
       <div class="pd-k-val"><span data-draw="k-pct" data-source="kpis" data-field="pct_janela" data-row="0" class="dash-skeleton">—</span></div>
-      <div class="pd-k-note"><span data-draw="k-valor" data-source="kpis" data-field="valor_janela_mi" data-row="0" class="dash-skeleton">—</span> de <span data-draw="k-total" data-source="kpis" data-field="valor_total_mi" data-row="0" class="dash-skeleton">—</span> em pedidos</div>
+      <div class="pd-k-note"><span data-draw="k-valor" data-source="kpis" data-field="valor_janela_mi" data-row="0" class="dash-skeleton">—</span> de <span data-draw="k-total" data-source="kpis" data-field="valor_total_mi" data-row="0" class="dash-skeleton">—</span> em pedidos da Dellamed no período</div>
     </div>
     <div class="pd-card" id="kpi-2025" data-embeddable>
       <div class="pd-k-label">% em 2025</div>
@@ -168,7 +168,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:14px var(--f
     <div class="pd-card-head">
       <div>
         <h2 class="pd-h">Valor de pedidos por mês: <span data-draw="janela">—</span> por segmento x restante do mês</h2>
-        <div class="pd-sub">A barra inteira é o total de pedidos do mês dos segmentos escolhidos. Os blocos coloridos são quanto cada segmento colocou nos dias escolhidos, empilhados; o cinza é o restante do mês. O número acima da barra é o % dos segmentos escolhidos que entrou nesses dias. Passe o mouse para ver os valores.</div>
+        <div class="pd-sub">A barra inteira é sempre o total de pedidos do mês da Dellamed. Os blocos coloridos são quanto cada segmento escolhido colocou nos dias escolhidos, empilhados; o cinza é todo o resto do mês. O número acima da barra é o % do total do mês que os segmentos escolhidos colocaram nesses dias. Passe o mouse para ver os valores.</div>
       </div>
     </div>
     <div class="pd-chart dash-skeleton" data-draw="chart-mensal" data-source="serie_mensal"></div>
@@ -176,15 +176,15 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:14px var(--f
   </section>
   <section class="pd-card" id="tabela-segmentos" data-embeddable>
     <h2 class="pd-h">Resumo por grupo de segmentos (meses fechados do período escolhido)</h2>
-    <div class="pd-sub">% do grupo = quanto dos pedidos do grupo entrou nos dias escolhidos. Grupos fora da seleção aparecem esmaecidos e não entram no total.</div>
+    <div class="pd-sub">Os percentuais comparam com a Dellamed inteira: "% do total de pedidos" é o valor do grupo nos dias escolhidos dividido por todo o pedido do período; "% do fim de mês" é a fatia do grupo no que a Dellamed colocou nesses dias. Grupos fora da seleção aparecem esmaecidos e não entram no total.</div>
     <div class="pd-tablewrap">
       <table class="pd-table" data-source="resumo_segmentos" data-row-key="segmento">
         <thead><tr>
           <th data-field="segmento">Grupo</th>
           <th data-field="total_mi">Pedidos no período (R$ mi)</th>
           <th data-field="janela_mi">Janela escolhida (R$ mi)</th>
-          <th data-field="pct_janela">% do grupo</th>
-          <th data-field="part_janela">% do fim de mês da seleção</th>
+          <th data-field="pct_janela">% do total de pedidos da Dellamed</th>
+          <th data-field="part_janela">% do fim de mês da Dellamed</th>
         </tr></thead>
         <tbody data-draw="tabela"></tbody>
       </table>
@@ -380,17 +380,19 @@ dash.calc('base', {
 
 dash.calc('serie_mensal', {
   title: 'Série mensal dos segmentos escolhidos',
-  description: 'Por mês do período: valor de cada grupo escolhido nos últimos dias, o total do mês dos grupos escolhidos e o % desse total que entrou nos últimos dias.',
+  description: 'Por mês do período: total de pedidos da Dellamed (todos os grupos, sem Rede Varejista On-1P), valor de cada grupo escolhido nos últimos dias e o % do total do mês da Dellamed que esses grupos colocaram nesses dias.',
   inputs: ['base'],
   fn: (base) => {
     const f = pdFiltro();
     const meses = {};
     for (const r of base) {
+      const m = meses[r.anomes] || (meses[r.anomes] = {anomes: r.anomes, mes: r.mes, parcial: r.parcial, total: 0, janela: 0, janela_dellamed: 0, grupos: []});
+      m.total += r.total; m.janela_dellamed += r.janela;
       if (!f.segs.includes(r.grupo)) continue;
-      const m = meses[r.anomes] || (meses[r.anomes] = {anomes: r.anomes, mes: r.mes, parcial: r.parcial, total: 0, janela: 0, grupos: []});
-      m.total += r.total; m.janela += r.janela;
-      m.grupos.push({grupo: r.grupo, total: r.total, janela: r.janela, pct: r.total ? Math.round(1000 * r.janela / r.total) / 10 : null});
+      m.janela += r.janela;
+      m.grupos.push({grupo: r.grupo, total: r.total, janela: r.janela});
     }
+    for (const m of Object.values(meses)) m.grupos.forEach((g) => { g.pct = m.total ? Math.round(1000 * g.janela / m.total) / 10 : null; });
     return Object.values(meses).sort((a, b) => a.anomes < b.anomes ? -1 : 1)
       .map((m) => Object.assign(m, {pct_janela: m.total ? Math.round(1000 * m.janela / m.total) / 10 : null}));
   }
@@ -398,23 +400,25 @@ dash.calc('serie_mensal', {
 
 dash.calc('resumo_segmentos', {
   title: 'Resumo por grupo no período escolhido',
-  description: 'Soma dos meses fechados do período por grupo, na janela escolhida, e a linha de total dos grupos escolhidos.',
+  description: 'Soma dos meses fechados do período por grupo, na janela escolhida, comparada ao total de pedidos da Dellamed no período e ao total da Dellamed nos últimos dias; e a linha de total dos grupos escolhidos.',
   inputs: ['base'],
   fn: (base) => {
     const f = pdFiltro();
     const acc = {};
     const sel = [0, 0];
+    const dell = [0, 0];
     for (const r of base) {
       if (r.parcial) continue;
       const a = acc[r.grupo] || (acc[r.grupo] = [0, 0]);
       a[0] += r.total; a[1] += r.janela;
+      dell[0] += r.total; dell[1] += r.janela;
       if (f.segs.includes(r.grupo)) { sel[0] += r.total; sel[1] += r.janela; }
     }
     const r1 = (x) => Math.round(x * 10) / 10;
     const row = (seg, a, on) => ({
       segmento: seg, selecionado: on, total_mi: r1(a[0] / 1e6), janela_mi: r1(a[1] / 1e6),
-      pct_janela: a[0] ? r1(100 * a[1] / a[0]) : null,
-      part_janela: on && sel[1] ? r1(100 * a[1] / sel[1]) : null
+      pct_janela: dell[0] ? r1(100 * a[1] / dell[0]) : null,
+      part_janela: dell[1] ? r1(100 * a[1] / dell[1]) : null
     });
     const rows = pdGrupos.filter((g) => acc[g]).map((g) => row(g, acc[g], f.segs.includes(g)));
     const outros = rows.findIndex((r) => r.segmento === 'OUTROS');
@@ -444,12 +448,13 @@ dash.calc('grupos', {
 
 dash.calc('kpis', {
   title: 'Indicadores do topo',
-  description: 'Para os grupos escolhidos e os meses fechados do período: % que entrou nos últimos dias escolhidos (no período, em 2025 e em 2026), mês de maior concentração e grupo com maior fatia desse volume.',
+  description: 'Meses fechados do período: % do total de pedidos da Dellamed que os grupos escolhidos colocaram nos últimos dias (no período, em 2025 e em 2026), mês de maior concentração e grupo com maior fatia do fim de mês.',
   inputs: ['serie_mensal', 'resumo_segmentos'],
   fn: (serie, resumo) => {
     const fech = serie.filter((r) => !r.parcial);
     const sum = (rows, c) => rows.reduce((s, r) => s + r[c], 0);
     const r1 = (x) => Math.round(x * 10) / 10;
+    // share of the Dellamed month total (all groups) placed by the chosen groups in the last days
     const pct = (rows) => { const t = sum(rows, 'total'); return rows.length && t ? r1(100 * sum(rows, 'janela') / t) : null; };
     const y25 = fech.filter((r) => r.anomes.startsWith('2025'));
     const y26 = fech.filter((r) => r.anomes.startsWith('2026'));
@@ -484,9 +489,9 @@ pdKpi('lede-seg-pct', (r) => pdFmtPct(r.part_lider));
 dash.draw('lede-sel', (el) => {
   el.classList.remove('dash-skeleton');
   const f = pdFiltro();
-  el.textContent = f.todos ? 'toda a Dellamed' : f.segs.length === 1 ? pdTitle(f.segs[0]) : f.segs.map(pdTitle).join(', ');
+  el.textContent = f.todos ? 'todos os segmentos' : f.segs.length === 1 ? pdTitle(f.segs[0]) : f.segs.map(pdTitle).join(', ');
 });
-dash.draw('lede-lider-wrap', (el) => { el.hidden = pdFiltro().segs.length < 2; });
+dash.draw('lede-lider-wrap', (el) => { el.hidden = !pdFiltro().todos; });
 pdKpi('k-pct', (r) => pdFmtPct(r.pct_janela));
 pdKpi('k-valor', (r) => pdFmtMi(r.valor_janela_mi));
 pdKpi('k-total', (r) => pdFmtMi(r.valor_total_mi));
@@ -500,7 +505,7 @@ dash.draw('legenda', (el) => {
   const f = pdFiltro();
   const item = (cor, txt) => { const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'pd-sw'; i.style.background = cor; s.append(i, document.createTextNode(txt)); return s; };
   const cab = document.createElement('span'); cab.textContent = f.texto.charAt(0).toUpperCase() + f.texto.slice(1) + ':';
-  el.replaceChildren(cab, ...f.segs.map((g) => item(pdCor[g], pdTitle(g))), item('var(--cds-chart-muted)', 'Restante do mês'));
+  el.replaceChildren(cab, ...f.segs.map((g) => item(pdCor[g], pdTitle(g))), item('var(--cds-chart-muted)', 'Restante do mês da Dellamed'));
 });
 
 dash.draw('chart-mensal', (el) => {
@@ -559,9 +564,9 @@ dash.draw('chart-mensal', (el) => {
         tip.appendChild(dv);
       };
       add(r.mes + (r.parcial ? ' (parcial)' : ''), true);
-      add('Total do mês: ' + pdFmtBRL(r.total));
-      add(f.texto.charAt(0).toUpperCase() + f.texto.slice(1) + ': ' + pdFmtBRL(r.janela) + (r.pct_janela != null ? ' (' + pdFmtPct(r.pct_janela) + ')' : ''));
-      if (r.grupos.length > 1 || !f.todos) r.grupos.slice().reverse().forEach((gr) => add(pdTitle(gr.grupo) + ': ' + pdFmtBRL(gr.janela) + (gr.pct != null ? ' (' + pdFmtPct(gr.pct) + ' do grupo no mês)' : ''), false, pdCor[gr.grupo]));
+      add('Total do mês da Dellamed: ' + pdFmtBRL(r.total));
+      add(f.texto.charAt(0).toUpperCase() + f.texto.slice(1) + (f.todos ? '' : ', segmentos escolhidos') + ': ' + pdFmtBRL(r.janela) + (r.pct_janela != null ? ' (' + pdFmtPct(r.pct_janela) + ' do mês)' : ''));
+      if (r.grupos.length > 1 || !f.todos) r.grupos.slice().reverse().forEach((gr) => add(pdTitle(gr.grupo) + ': ' + pdFmtBRL(gr.janela) + (gr.pct != null ? ' (' + pdFmtPct(gr.pct) + ' do mês)' : ''), false, pdCor[gr.grupo]));
       tip.hidden = false;
       const [px, py] = d3.pointer(ev, el);
       const tw = tip.offsetWidth, th = tip.offsetHeight;
